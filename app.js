@@ -605,12 +605,23 @@ function setZoom(percent, automatic) {
 
 function fitToWindow(automatic) {
   const layout = computeLayout();
-  const availableW = Math.max(120, el.previewScroll.clientWidth - 60);
-  const availableH = Math.max(120, el.previewScroll.clientHeight - 60);
+  // Subtract the real padding instead of a fixed guess so the fit is the
+  // same on desktop, tablet and the tighter mobile preview.
+  const scrollStyle = window.getComputedStyle(el.previewScroll);
+  const padX =
+    (parseFloat(scrollStyle.paddingLeft) || 0) +
+    (parseFloat(scrollStyle.paddingRight) || 0) +
+    8;
+  const padY =
+    (parseFloat(scrollStyle.paddingTop) || 0) +
+    (parseFloat(scrollStyle.paddingBottom) || 0) +
+    16;
+  const availableW = Math.max(120, el.previewScroll.clientWidth - padX);
+  const availableH = Math.max(120, el.previewScroll.clientHeight - padY);
   const pageW = layout.w * PX_PER_MM;
   const pageH = layout.h * PX_PER_MM;
   const scale = Math.min(availableW / pageW, availableH / pageH, 1.5);
-  const percent = Math.round(clamp(scale, 0.25, 1.5) * 100 / 5) * 5;
+  const percent = Math.floor(clamp(scale, 0.25, 1.5) * 100 / 5) * 5;
 
   state.zoom = percent / 100;
   state.zoomAuto = automatic !== false;
