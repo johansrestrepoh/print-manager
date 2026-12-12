@@ -94,7 +94,6 @@ const el = {
   statPagesLabel: document.getElementById('statPagesLabel'),
   statImages: document.getElementById('statImages'),
   statGrid: document.getElementById('statGrid'),
-  statSize: document.getElementById('statSize'),
   layoutWarning: document.getElementById('layoutWarning'),
   printPageStyle: document.getElementById('printPageStyle'),
   fileInput: document.getElementById('fileInput'),
@@ -371,7 +370,7 @@ function buildSlot(globalIndex) {
   } else {
     const empty = document.createElement('div');
     empty.className = 'slot-empty';
-    empty.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg><span>Sin imagen</span>';
+    empty.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>';
     inner.appendChild(empty);
   }
 
@@ -530,7 +529,6 @@ function applyLayout() {
   el.statPages.textContent = String(printablePages);
   el.statPagesLabel.textContent = printablePages === 1 ? 'hoja' : 'hojas';
   el.statImages.textContent = String(printableImages);
-  el.statSize.textContent = sizeText;
   el.layoutWarning.hidden = layout.fits;
   el.layoutWarning.title = layout.fits
     ? ''
@@ -594,7 +592,7 @@ function fitPreviewLabels() {
     hideWhenCramped(node, node.closest('.slot'));
   });
 
-  el.pages.querySelectorAll('.slot-empty span, .slot-printed span').forEach(function (node) {
+  el.pages.querySelectorAll('.slot-printed span').forEach(function (node) {
     hideWhenCramped(node, node.closest('.slot'));
   });
 }
