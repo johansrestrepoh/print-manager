@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Print Manager</title>
+  <meta name="description" content="Prepara, ajusta e imprime tus fotografías con control total de papel, márgenes y guías de corte." />
+  <link rel="stylesheet" href="styles.css" />
+  <style id="printPageStyle"></style>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-printer" viewBox="0 0 24 24">
+      <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="6" y="14" width="12" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M17.5 12.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/>
+      <path d="m4 17 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-rotate-left" viewBox="0 0 24 24">
+      <path d="M3 5v5h5M3.5 10a8.5 8.5 0 1 1-.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-rotate-right" viewBox="0 0 24 24">
+      <path d="M21 5v5h-5M20.5 10a8.5 8.5 0 1 0 .2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-portrait" viewBox="0 0 24 24">
+      <rect x="5.5" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-landscape" viewBox="0 0 24 24">
+      <rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24">
+      <path d="M8 3H4v4m12-4h4v4M8 21H4v-4m12 4h4v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24">
+      <circle cx="6" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m8 7.5 12 10M8 16.5 20 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-fit-cover" viewBox="0 0 32 24">
+      <rect x="1" y="1" width="30" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M7 7h18v10H7z" fill="currentColor" opacity=".28"/>
+      <path d="m7 17 5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-fit-contain" viewBox="0 0 32 24">
+      <rect x="1" y="1" width="30" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="9" y="6" width="14" height="12" rx="1.5" fill="currentColor" opacity=".28"/>
+      <path d="m10 17 4-4 3 3 2-2 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-fit-fill" viewBox="0 0 32 24">
+      <rect x="1" y="1" width="30" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M6 6h20v12H6z" fill="currentColor" opacity=".28"/>
+      <path d="M12 8l4 4 4-4M12 16l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg>
+      </div>
+      <div class="brand-text">
+        <h1>Print Manager</h1>
+        <p>Composición e impresión de hojas</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="resetBtn" type="button" aria-label="Restablecer ajustes" title="Restablecer ajustes">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-rotate-left"></use></svg>
+        <span>Restablecer ajustes</span>
+      </button>
+      <button class="btn btn-primary" id="printBtn" type="button" aria-label="Imprimir hojas">
+        <svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg>
+        <span>Imprimir</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Ajustes de impresión">
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step-num">1</span>Imágenes</h2>
+          <span class="count-badge" id="imagesCount">0</span>
+        </div>
+        <label class="dropzone" id="dropzone" for="fileInput" role="button" tabindex="0" aria-label="Cargar imágenes">
+          <span class="dropzone-icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+          </span>
+          <span class="dropzone-title" id="dropTitle">Arrastra tus imágenes aquí</span>
+          <span class="dropzone-hint">o <strong>haz clic</strong> para seleccionarlas · JPG, PNG, WebP</span>
+          <input id="fileInput" type="file" accept="image/*" multiple hidden />
+        </label>
+        <div class="thumb-grid" id="thumbGrid" hidden></div>
+        <div class="images-actions" id="imageActions" hidden>
+          <button class="btn btn-quiet btn-sm" id="rotateAllBtn" type="button">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-rotate-right"></use></svg>
+            Rotar todas
+          </button>
+          <button class="btn btn-quiet btn-sm" id="clearPrintedBtn" type="button" hidden>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>
+            Quitar marcas
+          </button>
+          <button class="btn btn-danger-quiet btn-sm" id="clearImagesBtn" type="button">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"></use></svg>
+            Eliminar todas
+          </button>
+        </div>
+        <p class="help" id="printedHelp" hidden>En la vista previa, marca con ✓ cada imagen ya impresa en su hoja: conserva su lugar y se imprime en blanco para reutilizar esa hoja.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step-num">2</span>Papel</h2>
+        </div>
+        <div class="field">
+          <label class="field-label" for="paperSize">Tamaño de papel</label>
+          <div class="select-wrap">
+            <select id="paperSize">
+              <optgroup label="Estándar">
+                <option value="letter" selected>Carta · 215,9 × 279,4 mm</option>
+                <option value="a4">A4 · 210 × 297 mm</option>
+                <option value="legal">Legal · 215,9 × 355,6 mm</option>
+                <option value="mexico-legal">México Legal · 215,9 × 339,9 mm</option>
+                <option value="india-legal">India Legal · 215 × 345 mm</option>
+                <option value="folio">Folio · 215,9 × 330,2 mm</option>
+                <option value="executive">Ejecutivo · 184,2 × 266,7 mm</option>
+                <option value="a5">A5 · 148 × 210 mm</option>
+                <option value="a6">A6 · 105 × 148 mm</option>
+              </optgroup>
+              <optgroup label="Sobres">
+                <option value="c5">Sobre C5 · 162 × 229 mm</option>
+                <option value="com10">Sobre Com-10 · 104,8 × 241,3 mm</option>
+                <option value="dl">Sobre DL · 110 × 220 mm</option>
+                <option value="monarch">Sobre Monarca · 98,4 × 190,5 mm</option>
+              </optgroup>
+              <optgroup label="Fotografía y fichas">
+                <option value="photo4x6">Foto 4 × 6" · 100 × 150 mm</option>
+                <option value="photo-l">Foto L 3,5 × 5" · 90 × 130 mm</option>
+                <option value="photo-2l">Foto 2L 5 × 7" · 130 × 180 mm</option>
+                <option value="indexcard">Ficha 5 × 8" · 130 × 200 mm</option>
+              </optgroup>
+              <option value="custom">Personalizado…</option>
+            </select>
+            <svg class="select-chevron icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </div>
+        </div>
+        <div class="custom-size" id="customSizeFields" hidden>
+          <div class="size-input-row">
+            <input type="number" id="customW" class="num-input" min="20" max="2000" step="1" value="210" aria-label="Ancho personalizado en milímetros" />
+            <span class="size-times">×</span>
+            <input type="number" id="customH" class="num-input" min="20" max="2000" step="1" value="297" aria-label="Alto personalizado en milímetros" />
+            <span class="size-unit">mm</span>
+          </div>
+          <p class="help">Medidas en vertical; se intercambian al cambiar la orientación.</p>
+        </div>
+        <div class="field">
+          <span class="field-label">Orientación de la hoja</span>
+          <div class="segmented seg-2" id="orientationControl">
+            <button class="segment is-active" type="button" data-orientation="portrait">
+              <svg class="icon" aria-hidden="true"><use href="#i-portrait"></use></svg>
+              Vertical
+            </button>
+            <button class="segment" type="button" data-orientation="landscape">
+              <svg class="icon" aria-hidden="true"><use href="#i-landscape"></use></svg>
+              Horizontal
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step-num">3</span>Distribución</h2>
+          <span class="mini-tag" id="gridSummary">1 × 1</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Imágenes por hoja</span>
+          <div class="count-grid" id="perPageControl">
+            <button class="count-btn is-active" type="button" data-count="1">1</button>
+            <button class="count-btn" type="button" data-count="2">2</button>
+            <button class="count-btn" type="button" data-count="4">4</button>
+            <button class="count-btn" type="button" data-count="8">8</button>
+            <button class="count-btn" type="button" data-count="16">16</button>
+            <button class="count-btn" type="button" data-count="32">32</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="totalInput">Total de imágenes</label>
+          <div class="stepper">
+            <button type="button" id="totalMinus" aria-label="Restar una imagen">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-minus"></use></svg>
+            </button>
+            <input id="totalInput" type="number" min="1" max="500" step="1" value="1" />
+            <button type="button" id="totalPlus" aria-label="Sumar una imagen">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+            </button>
+          </div>
+        </div>
+        <div class="switch-row">
+          <div class="switch-copy">
+            <span class="switch-label">Repetir imágenes para completar</span>
+            <span class="switch-help">Recorre las imágenes en ciclo hasta alcanzar el total.</span>
+          </div>
+          <button class="switch" id="repeatSwitch" type="button" role="switch" aria-checked="false" aria-label="Repetir imágenes para completar">
+            <span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step-num">4</span>Ajuste de imagen</h2>
+        </div>
+        <div class="fit-options" id="fitControl">
+          <button class="fit-btn is-active" type="button" data-fit="cover" title="Rellenar: recorta los bordes para cubrir el espacio">
+            <svg class="fit-icon" aria-hidden="true"><use href="#i-fit-cover"></use></svg>
+            <span>Rellenar</span>
+          </button>
+          <button class="fit-btn" type="button" data-fit="contain" title="Ajustar: muestra la imagen completa">
+            <svg class="fit-icon" aria-hidden="true"><use href="#i-fit-contain"></use></svg>
+            <span>Ajustar</span>
+          </button>
+          <button class="fit-btn" type="button" data-fit="fill" title="Estirar: ocupa todo el espacio sin conservar proporción">
+            <svg class="fit-icon" aria-hidden="true"><use href="#i-fit-fill"></use></svg>
+            <span>Estirar</span>
+          </button>
+        </div>
+        <p class="help" id="fitHelp">Rellenar recorta los bordes de la foto para cubrir todo el marco.</p>
+        <p class="help help-rotation">
+          <svg class="icon icon-xs" aria-hidden="true"><use href="#i-rotate-right"></use></svg>
+          Rota cada foto con los botones de su miniatura.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step-num">5</span>Márgenes</h2>
+        </div>
+        <div class="range-control">
+          <div class="range-head">
+            <label for="marginRange">Margen de la hoja <span class="label-note">máx. 10 mm</span></label>
+            <span class="unit-value">
+              <input id="marginNumber" type="number" min="0" max="10" step="0.5" value="10" aria-label="Margen de la hoja en milímetros" />
+              <span>mm</span>
+            </span>
+          </div>
+          <input id="marginRange" type="range" min="0" max="10" step="0.5" value="10" />
+        </div>
+        <div class="range-control">
+          <div class="range-head">
+            <label for="gapRange">Espacio entre imágenes <span class="label-note">máx. 10 mm</span></label>
+            <span class="unit-value">
+              <input id="gapNumber" type="number" min="0" max="10" step="0.5" value="4" aria-label="Espacio entre imágenes en milímetros" />
+              <span>mm</span>
+            </span>
+          </div>
+          <input id="gapRange" type="range" min="0" max="10" step="0.5" value="4" />
+        </div>
+        <div class="range-control">
+          <div class="range-head">
+            <label for="frameRange">Marco interior <span class="label-note">máx. 10 mm</span></label>
+            <span class="unit-value">
+              <input id="frameNumber" type="number" min="0" max="10" step="0.5" value="2" aria-label="Marco interior de la imagen en milímetros" />
+              <span>mm</span>
+            </span>
+          </div>
+          <input id="frameRange" type="range" min="0" max="10" step="0.5" value="2" />
+        </div>
+        <p class="help">El marco interior es el espacio blanco entre la línea de corte y la fotografía.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step-num">6</span>Acabado</h2>
+        </div>
+        <div class="switch-row switch-row-top">
+          <div class="switch-copy">
+            <span class="switch-label">Guías de corte</span>
+            <span class="switch-help">Marcas en las esquinas de cada imagen.</span>
+          </div>
+          <button class="switch" id="guidesSwitch" type="button" role="switch" aria-checked="false" aria-label="Mostrar guías de corte">
+            <span></span>
+          </button>
+        </div>
+        <div class="finish-note">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-scissors"></use></svg>
+          Las guías también se incluyen al imprimir.
+        </div>
+      </section>
+
+    </aside>
+
+    <main class="preview-pane">
+      <div class="preview-toolbar">
+        <div class="preview-stats">
+          <span class="stat"><strong id="statPages">1</strong> <span id="statPagesLabel">hoja</span></span>
+          <span class="stat"><strong id="statImages">0</strong> a imprimir</span>
+          <span class="stat stat-grid"><strong id="statGrid">1 × 1</strong></span>
+          <span class="stat stat-size"><span class="stat-dot"></span><strong id="statSize">95 × 67,5 mm</strong> por imagen</span>
+          <span class="warning" id="layoutWarning" hidden>Ajustes no disponibles</span>
+        </div>
+        <div class="zoom-control" role="group" aria-label="Zoom de la vista previa">
+          <button type="button" id="zoomOut" aria-label="Reducir zoom">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-minus"></use></svg>
+          </button>
+          <input id="zoomRange" type="range" min="25" max="150" step="5" value="70" aria-label="Nivel de zoom" />
+          <span class="zoom-value" id="zoomValue">70%</span>
+          <button type="button" id="zoomIn" aria-label="Aumentar zoom">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </button>
+          <span class="zoom-divider"></span>
+          <button type="button" id="fitZoom" aria-label="Ajustar a la ventana" title="Ajustar a la ventana">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-expand"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-scroll" id="previewScroll">
+        <div class="pages" id="pages" data-fit="cover"></div>
+      </div>
+
+      <div class="preview-hint">
+        Arrastra imágenes a cualquier parte de la ventana
+      </div>
+    </main>
+  </div>
+
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-overlay-card">
+      <div class="drop-overlay-icon">
+        <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
+      </div>
+      <p>Suelta las imágenes para añadirlas</p>
+      <span>Puedes soltar varias a la vez</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
