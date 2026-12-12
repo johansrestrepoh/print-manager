@@ -109,7 +109,6 @@ const el = {
   printedHelp: document.getElementById('printedHelp'),
   resetBtn: document.getElementById('resetBtn'),
   printBtn: document.getElementById('printBtn'),
-  dropOverlay: document.getElementById('dropOverlay'),
   toast: document.getElementById('toast')
 };
 
@@ -1248,42 +1247,53 @@ function hasFiles(event) {
   return types.indexOf('Files') !== -1;
 }
 
-function hideDropOverlay() {
+function clearDropState() {
   dragDepth = 0;
-  el.dropOverlay.hidden = true;
   el.dropzone.classList.remove('is-over');
 }
 
-document.addEventListener('dragenter', function (event) {
+el.dropzone.addEventListener('dragenter', function (event) {
   if (!hasFiles(event)) return;
   event.preventDefault();
   dragDepth++;
-  el.dropOverlay.hidden = false;
+  el.dropzone.classList.add('is-over');
 });
 
-document.addEventListener('dragover', function (event) {
+el.dropzone.addEventListener('dragover', function (event) {
   if (!hasFiles(event)) return;
   event.preventDefault();
   if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
-  el.dropOverlay.hidden = false;
+  el.dropzone.classList.add('is-over');
 });
 
-document.addEventListener('dragleave', function (event) {
-  if (!hasFiles(event)) return;
+el.dropzone.addEventListener('dragleave', function () {
   dragDepth = Math.max(0, dragDepth - 1);
-  if (dragDepth === 0) hideDropOverlay();
+  if (dragDepth === 0) el.dropzone.classList.remove('is-over');
 });
 
-document.addEventListener('drop', function (event) {
+el.dropzone.addEventListener('drop', function (event) {
   if (!hasFiles(event)) return;
   event.preventDefault();
   const files = event.dataTransfer ? event.dataTransfer.files : null;
-  hideDropOverlay();
+  clearDropState();
   addFiles(files);
 });
 
-window.addEventListener('blur', hideDropOverlay);
-window.addEventListener('dragend', hideDropOverlay);
+// Dropping files outside the dropzone must not open them in the browser.
+document.addEventListener('dragover', function (event) {
+  if (!hasFiles(event)) return;
+  event.preventDefault();
+  if (!el.dropzone.contains(event.target) && event.dataTransfer) {
+    event.dataTransfer.dropEffect = 'none';
+  }
+});
+
+document.addEventListener('drop', function (event) {
+  if (hasFiles(event)) event.preventDefault();
+});
+
+window.addEventListener('blur', clearDropState);
+window.addEventListener('dragend', clearDropState);
 
 /* ------------------------------------------------------------
    Initial render
