@@ -317,19 +317,6 @@ label:focus-within,
   color: var(--ink);
 }
 
-.step-num {
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-  display: inline-grid;
-  place-items: center;
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid #dbeafe;
-}
-
 .count-badge,
 .mini-tag {
   display: inline-flex;
@@ -1052,24 +1039,6 @@ input[type="range"]::-moz-range-thumb {
   border: 2px solid var(--accent);
   background: #fff;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
-}
-
-.finish-note {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 12px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: #f8fafc;
-  border: 1px solid var(--line);
-  font-size: 10px;
-  line-height: 1.4;
-  color: var(--muted);
-}
-
-.finish-note .icon {
-  color: var(--muted-2);
 }
 
 /* ------------------------------------------------------------
